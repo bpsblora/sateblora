@@ -1,0 +1,35 @@
+// SVG outline iconset internal: avoids loading a separate icon library.
+const paths={
+  layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+  layers:'<rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="8" rx="1"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  chart:'<path d="M3 3v18h18M7 16l4-5 4 3 5-8"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  headphones:'<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14h4v6H5a2 2 0 0 1-2-2v-4Zm18 0h-4v6h2a2 2 0 0 0 2-2v-4Z"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 10h18"/>',
+  'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+  settings:'<path d="M12 2.5 14.3 4l2.5-.2 1.1 2.4 2.2 1.2-.4 2.5 1.8 2.1-1.8 2.1.4 2.5-2.2 1.2-1.1 2.4-2.5-.2L12 21.5l-2.3-1.5-2.5.2-1.1-2.4-2.2-1.2.4-2.5L2.5 12l1.8-2.1-.4-2.5 2.2-1.2 1.1-2.4 2.5.2L12 2.5Z"/><circle cx="12" cy="12" r="3"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  book:'<path d="M12 6c-2.5-2-5.5-2-9-1v14c3.5-1 6.5-1 9 1m0-14c2.5-2 5.5-2 9-1v14c-3.5-1-6.5-1-9 1m0-14v14"/>',
+  file:'<path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 0v5h5M8 13h8M8 17h6"/>',
+  'arrow-up-right':'<path d="M7 17 17 7M8 7h9v9"/>',
+  activity:'<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+  'arrow-right':'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  'shield-check':'<path d="M12 2.5 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3.5ZM8 12l3 3 5-6"/>',
+  alert:'<path d="M12 3 2.5 20h19L12 3ZM12 9v5M12 17h.01"/>',
+  x:'<path d="M5 5l14 14M19 5 5 19"/>',
+  'arrow-down':'<path d="M12 3v18m-7-7 7 7 7-7"/>',
+  external:'<path d="M13 4h7v7M20 4 9 15M19 14v6H4V5h6"/>',
+  table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 3v18"/>',
+  newspaper:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6M21 20v-3a6 6 0 0 0-4-5.7"/>',
+  graduation:'<path d="m2 9 10-5 10 5-10 5-10-5Zm4 3v5c3 3 9 3 12 0v-5M22 9v7"/>',
+  heart:'<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-2 3-1 6 2 9l6 6 6-6c3-3 4-6 2-9Z"/>',
+  leaf:'<path d="M20 3C9 3 4 9 4 15a6 6 0 0 0 6 6c6 0 10-8 10-18ZM4 21c3-6 7-9 12-12"/>',
+  coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 16 2 16 0V6M4 12c0 3 16 3 16 0"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M9 21v-5h6v5"/>',
+  sprout:'<path d="M12 21V12M12 13C7 13 4 10 4 5c5 0 8 3 8 8ZM12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"/>'
+};
+export function svgIcon(name){return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${paths[name]||paths.info}</svg>`;}
+export function renderIcons(root=document){root.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML=svgIcon(node.dataset.icon);});}

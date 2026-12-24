@@ -1,0 +1,260 @@
+[
+  {
+    "id": 40,
+    "title": "Gender",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 153,
+    "title": "Geografi",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 151,
+    "title": "Iklim",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 26,
+    "title": "Indeks Pembangunan Manusia",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 23,
+    "title": "Kemiskinan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 12,
+    "title": "Kependudukan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 30,
+    "title": "Kesehatan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 5,
+    "title": "Konsumsi dan Pengeluaran",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 152,
+    "title": "Lingkungan Hidup",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 101,
+    "title": "Pemerintahan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 28,
+    "title": "Pendidikan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 29,
+    "title": "Perumahan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 34,
+    "title": "Politik dan Keamanan",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 27,
+    "title": "Sosial Budaya",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 6,
+    "title": "Tenaga Kerja",
+    "sector": "Sosial dan Kependudukan",
+    "sector_id": 1
+  },
+  {
+    "id": 8,
+    "title": "Ekspor-Impor",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 7,
+    "title": "Energi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 102,
+    "title": "Harga Eceran",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 36,
+    "title": "Harga Produsen",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 20,
+    "title": "Indeks Harga Perdagangan Besar",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 9,
+    "title": "Industri",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 3,
+    "title": "Inflasi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 105,
+    "title": "Input Output",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 25,
+    "title": "ITB-ITK",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 13,
+    "title": "Keuangan",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 2,
+    "title": "Komunikasi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 4,
+    "title": "Konstruksi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 100,
+    "title": "Neraca Arus Dana",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 104,
+    "title": "Neraca Sosial Ekonomi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 22,
+    "title": "Nilai Tukar Petani",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 16,
+    "title": "Pariwisata",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 11,
+    "title": "Produk Domestik Bruto",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 52,
+    "title": "Produk Domestik Regional Bruto",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 17,
+    "title": "Transportasi",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 19,
+    "title": "Upah Buruh",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 35,
+    "title": "Usaha Mikro Kecil",
+    "sector": "Ekonomi dan Perdagangan",
+    "sector_id": 2
+  },
+  {
+    "id": 55,
+    "title": "Hortikultura",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 60,
+    "title": "Kehutanan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 56,
+    "title": "Perikanan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 54,
+    "title": "Perkebunan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 10,
+    "title": "Pertambangan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 24,
+    "title": "Peternakan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  },
+  {
+    "id": 53,
+    "title": "Tanaman Pangan",
+    "sector": "Pertanian dan Pertambangan",
+    "sector_id": 3
+  }
+]

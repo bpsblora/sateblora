@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Satu Data Blora" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/img/pwa-192.png" />
+  <meta name="description" content="Satu Data Blora: jelajahi publikasi, tabel statistik, berita, dan infografis BPS Kabupaten Blora." />
+  <title>Satu Data Blora — Portal Statistik</title>
+  <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- CSS lokal: tidak menggunakan Tailwind Play CDN; cocok untuk hosting statis cPanel. -->
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261113-13" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="./assets/js/app.js?v=20261113-13"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="shell" id="appShell">
+    <aside class="sidebar" aria-label="Navigasi utama" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Satu Data Blora, ke dashboard">
+        <span class="brand-mark" aria-hidden="true"><img src="./assets/img/satay-logo.png" alt="" width="35" height="35" /></span>
+        <span class="brand-text">SATU DATA<br /><strong>BLORA<span class="brand-dot">.</span></strong></span>
+      </a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="nav-items" aria-label="Halaman">
+        <a class="nav-link active" href="#dashboard" data-nav="dashboard"><i data-icon="layout"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="#katalog" data-nav="katalog"><i data-icon="layers"></i><span>Katalog Dataset</span></a>
+        <a class="nav-link" href="#sektor" data-nav="sektor"><i data-icon="grid"></i><span>Sektor / OPD</span></a>
+        <a class="nav-link" href="#rekap" data-nav="rekap"><i data-icon="chart"></i><span>Rekap Konten</span></a>
+        <a class="nav-link" href="#tentang" data-nav="tentang"><i data-icon="info"></i><span>Tentang</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon"><i data-icon="headphones"></i></span>
+          <h3>Butuh bantuan?</h3>
+          <p>Punya pertanyaan tentang data Kabupaten Blora?</p>
+          <a href="mailto:bps3316@bps.go.id">Hubungi Kami <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="sidebar-footer">© <span id="copyrightYear"></span> Satu Data Blora</div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobileScrim" hidden></div>
+
+    <div class="workspace" id="workspace">
+      <header class="topbar">
+        <button type="button" class="icon-btn mobile-menu" id="mobileMenu" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+        <a href="#dashboard" class="portrait-brand" aria-label="Satu Data Blora, ke beranda"><span class="portrait-brand-mark"><img src="./assets/img/satay-logo.png" alt="" width="30" height="30" /></span><span>SATU DATA <strong>BLORA.</strong><small>Portal Statistik Kabupaten Blora</small></span></a>
+        <form class="global-search" role="search" id="searchForm"><i data-icon="search"></i><label class="sr-only" for="searchInput">Cari data</label><input id="searchInput" type="search" autocomplete="off" placeholder="Cari publikasi, data, atau informasi..." /><kbd class="search-hint">↵</kbd></form>
+        <div class="topbar-end">
+          <div class="year-multiselect" id="yearFilterControl">
+            <button type="button" class="year-filter-trigger" id="yearFilterButton" aria-expanded="false" aria-controls="yearFilterPopover" aria-label="Pilih beberapa tahun publikasi"><i data-icon="calendar"></i><span id="yearFilterLabel">Semua tahun</span><i data-icon="chevron-down" class="tiny-icon"></i></button>
+            <div class="year-filter-popover" id="yearFilterPopover" hidden><div class="year-filter-popover-head"><strong>Pilih tahun</strong><small>Bisa memilih lebih dari satu</small></div><div class="year-filter-options" id="yearFilterOptions" role="group" aria-label="Tahun publikasi"></div><button type="button" id="clearYearFilter" class="year-filter-clear">Tampilkan semua tahun</button></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-grid" id="contentGrid">
+        <main id="main" class="main-column" tabindex="-1">
+          <div id="dashboard" class="spa-view" data-view="dashboard" aria-label="Beranda portal">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> PORTAL DATA KABUPATEN BLORA</div><h1>Selamat Datang <span class="wave" aria-hidden="true">✳</span></h1><p>Temukan cerita di balik angka untuk Blora yang lebih baik.</p></div>
+            <div class="data-status" id="dataStatus" role="status" aria-live="polite"><span class="status-pulse"></span> Menyiapkan data</div>
+          </div>
+          <section aria-labelledby="headlineHeading" class="section-block hero-section">
+            <div class="section-heading"><h2 id="headlineHeading">Sorotan Statistik</h2><span class="section-meta">Ringkasan BPS Kabupaten Blora</span></div>
+            <div class="hero rounded-2xl">
+              <div class="hero-copy">
+                <div class="hero-tag"><span class="hero-tag-dot"></span> DATA INSIGHT</div>
+                <h3>Satu Data,<br /><em>Satu Cerita.</em></h3>
+                <p>Kenali Kabupaten Blora melalui publikasi dan informasi statistik yang dapat dijelajahi secara terbuka.</p>
+                <div class="hero-metrics flex flex-wrap">
+                  <div class="hero-metric"><span class="mini-icon warm"><i data-icon="book"></i></span><span><strong id="heroPublications">—</strong><small>Publikasi</small></span></div>
+                  <div class="hero-metric"><span class="mini-icon green"><i data-icon="file"></i></span><span><strong id="heroTables">—</strong><small>Tabel Statistik</small></span></div>
+                </div>
+              </div>
+              <div class="hero-accent">
+                <div class="hero-accent-top"><span>JELAJAHI KONTEN</span><i data-icon="arrow-up-right"></i></div>
+                <div class="donut-frame"><canvas id="donutChart" role="img" aria-label="Distribusi jumlah konten menurut jenis"></canvas><span class="donut-placeholder" id="donutPlaceholder" aria-hidden="true"></span></div>
+                <div class="accent-number" id="heroTotal">—</div><div class="accent-label">Total konten BPS terindeks*</div>
+              </div>
+            </div>
+            <p class="footnote">*Jumlah item dari kategori API yang berhasil dimuat; bukan jumlah indikator pembangunan.</p>
+          </section>
+
+          <section class="section-block strategic-section" aria-labelledby="strategicHeading">
+            <div class="section-heading strategic-heading">
+              <div><h2 id="strategicHeading">Indikator Strategis</h2><p class="strategic-subheading">Angka pilihan Kabupaten Blora dari Google Sheets</p></div>
+              <span class="strategic-source"><i data-icon="layers"></i> Sumber: Sheet</span>
+            </div>
+            <div id="strategicStatus" class="strategic-status" role="status" aria-live="polite">Memuat indikator strategis...</div>
+            <div id="strategicGrid" class="strategic-grid" aria-live="polite"></div>
+            <div id="strategicRetryArea" class="strategic-retry" hidden>
+              <button id="strategicRetry" type="button" class="strategic-retry-btn">Coba muat ulang</button>
+              <a href="https://docs.google.com/spreadsheets/d/1MSafdFvvdyqJrRKwLFN0xqpNKIsMbBXZPz9tVjG-1-w/edit#gid=0" target="_blank" rel="noopener noreferrer">Periksa akses Google Sheets <i data-icon="arrow-up-right"></i></a>
+            </div>
+          </section>
+
+          <section class="section-block discover-section" aria-labelledby="discoverHeading">
+            <div class="section-heading"><h2 id="discoverHeading">Jelajahi Lebih Dalam</h2><a class="muted-link" href="#katalog">Lihat katalog <i data-icon="arrow-right"></i></a></div>
+            <div class="discovery-grid">
+              <article class="spotlight-card">
+                <div class="spotlight-art" aria-hidden="true"><span class="art-orbit art-one"></span><span class="art-orbit art-two"></span><span class="art-orbit art-three"></span><i data-icon="activity"></i></div>
+                <div class="spotlight-content"><span class="spotlight-badge">DATA UNTUK SEMUA</span><h3>Blora dalam<br />angka.</h3><p>Mulai dari sosial, ekonomi hingga pertanian.</p><a href="#sektor" aria-label="Jelajahi sektor data">Jelajahi sektor <i data-icon="arrow-up-right"></i></a></div>
+              </article>
+              <div class="quick-data"><div class="quick-data-head"><h3>Kategori Data</h3><p>Temukan informasi yang Anda butuhkan.</p></div><div id="quickCategories" class="quick-categories"><div class="category-skeleton"></div><div class="category-skeleton"></div><div class="category-skeleton"></div></div></div>
+            </div>
+          </section>
+
+          </div>
+          <div id="sektor" class="spa-view" data-view="sektor" aria-label="Sektor dan topik statistik" hidden>
+            <header class="view-header">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> JELAJAHI BERDASARKAN TOPIK</div>
+              <h1 tabindex="-1">Sektor &amp; Topik</h1>
+              <p>Pilih topik yang ingin Anda telusuri. Katalog akan otomatis menampilkan tabel statistik untuk topik tersebut.</p>
+            </header>
+          <section class="section-block sectors-section" aria-labelledby="sectorHeading">
+            <div class="section-heading"><h2 id="sectorHeading">Topik Statistik</h2><span class="section-meta">Berdasarkan kategori katalog lama</span></div>
+            <div class="sector-pills" id="sectorPills" role="group" aria-label="Topik tabel statistik"><span class="text-muted">Memuat topik...</span></div>
+          </section>
+
+          </div>
+          <div id="katalog" class="spa-view" data-view="katalog" aria-label="Katalog statistik" hidden>
+            <header class="view-header">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> PUSAT DATA & INFORMASI</div>
+              <h1 tabindex="-1">Katalog Dataset</h1>
+              <p>Cari publikasi, tabel statistik, berita resmi statistik, berita, dan infografis BPS Kabupaten Blora.</p>
+            </header>
+          <section class="section-block catalog-section" aria-labelledby="catalogHeading">
+            <div class="section-heading catalog-heading"><div><h2 id="catalogHeading">Katalog Dataset</h2><p>Jelajahi data resmi BPS Kabupaten Blora. Tab tabel memakai klasifikasi subjek CSA seperti situs BPS.</p></div><span class="catalog-count" id="catalogCount">—</span></div>
+            <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Jenis konten"><button type="button" class="catalog-tab selected" data-model="publication" role="tab" aria-selected="true">Publikasi</button><button type="button" class="catalog-tab" data-model="statictable" role="tab" aria-selected="false">Tabel statistik</button><button type="button" class="catalog-tab" data-model="pressrelease" role="tab" aria-selected="false">Berita resmi</button><button type="button" class="catalog-tab" data-model="news" role="tab" aria-selected="false">Berita</button><button type="button" class="catalog-tab" data-model="infographic" role="tab" aria-selected="false">Infografis</button></div>
+            <section class="csa-panel" id="csaPanel" aria-label="Tabel statistik berdasarkan subjek resmi BPS" hidden>
+              <div class="csa-intro">
+                <span class="csa-intro-icon" aria-hidden="true">▤</span>
+                <div><h3>Statistik menurut Subjek</h3><p>Jelajahi tiga kelompok statistik, pilih subjek, lalu buka tabel. Kategori dan daftar tabel menggunakan klasifikasi CSA BPS.</p></div>
+              </div>
+              <nav class="csa-crumbs" id="csaCrumbs" aria-label="Jejak navigasi tabel"><button type="button" data-csa-home>Semua kategori</button></nav>
+              <div class="csa-heading"><h3 id="csaHeading">Pilih kelompok statistik</h3><span id="csaCount" class="section-meta">3 kategori</span></div>
+              <div id="csaCards" class="csa-cards" aria-live="polite">
+                <button class="csa-card" type="button" data-csa-group="social"><span class="csa-card-icon">♙</span><strong>Statistik Demografi dan Sosial</strong><span>Penduduk, pendidikan, kesehatan, ketenagakerjaan, dan lainnya</span><b>›</b></button>
+                <button class="csa-card" type="button" data-csa-group="economy"><span class="csa-card-icon">▥</span><strong>Statistik Ekonomi</strong><span>Ekonomi, bisnis, pertanian, perdagangan, harga, dan lainnya</span><b>›</b></button>
+                <button class="csa-card" type="button" data-csa-group="environment"><span class="csa-card-icon">♧</span><strong>Statistik Lingkungan Hidup dan Multidomain</strong><span>Lingkungan hidup, regional, pembangunan berkelanjutan, dan lainnya</span><b>›</b></button>
+              </div>
+              <div id="csaTools" class="csa-tools" hidden>
+                <label class="csa-search-label" for="csaSearch">Cari subjek atau judul tabel</label>
+                <input id="csaSearch" type="search" placeholder="Ketik kata kunci..." autocomplete="off" />
+              </div>
+              <p id="csaMessage" class="csa-message" role="status" aria-live="polite">Pilih salah satu kategori untuk mulai menjelajah.</p>
+              <div class="csa-actions"><button id="csaMore" class="dynamic-more" type="button" hidden>Muat halaman berikutnya</button><button id="csaRetry" class="dynamic-more" type="button" hidden>Coba lagi</button></div>
+              <p class="dynamic-attribution">Layanan ini menggunakan API Badan Pusat Statistik (BPS). Sumber dan metadata tabel mengikuti BPS Kabupaten Blora. Tabel SIMDASI tertentu mungkin hanya tersedia melalui situs resmi.</p>
+            </section>
+            <div class="catalog-notice" id="catalogNotice" hidden></div>
+            <div class="catalog-list" id="catalogList" aria-live="polite"><div class="list-skeleton"></div><div class="list-skeleton"></div><div class="list-skeleton"></div></div>
+            <div class="catalog-footer"><span id="paginationInfo">—</span><button type="button" class="load-more" id="loadMoreButton" hidden>Muat berikutnya <i data-icon="arrow-down"></i></button></div>
+          </section>
+
+          </div>
+          <div id="rekap" class="spa-view" data-view="rekap" aria-label="Rekap Konten BPS" hidden>
+            <header class="view-header">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> RINGKASAN PORTAL</div>
+              <h1 tabindex="-1">Rekap Konten</h1>
+              <p>Ringkasan jumlah publikasi, tabel statistik, berita resmi, berita, dan infografis Kabupaten Blora yang dilaporkan Web API BPS.</p>
+            </header>
+            <section class="recap-overview" aria-label="Ringkasan keseluruhan konten">
+              <div class="recap-highlight"><span>JUMLAH KONTEN TERINDEKS</span><strong id="recapTotal">—</strong><small>Jumlah lintas jenis yang berhasil dimuat dari API BPS</small></div>
+              <div class="recap-type-grid" id="recapTypes" aria-live="polite"></div>
+            </section>
+            <section class="section-block viz-section" aria-labelledby="vizHeading">
+              <div class="section-heading"><h2 id="vizHeading">Distribusi Jenis Konten</h2><span class="section-meta">Distribusi kategori, bukan tren waktu</span></div>
+              <div class="viz-grid">
+                <article class="viz-card"><div class="viz-card-head"><h3>Proporsi per jenis</h3><span>Donut chart</span></div><div class="viz-canvas"><canvas id="vizDonutChart" role="img" aria-label="Diagram donat jumlah konten menurut jenis"></canvas><span id="vizDonutEmpty" class="viz-empty">Grafik muncul setelah data tersedia.</span></div></article>
+                <article class="viz-card"><div class="viz-card-head"><h3>Perbandingan jumlah</h3><span>Bar chart</span></div><div class="viz-canvas"><canvas id="vizBarChart" role="img" aria-label="Diagram batang jumlah konten menurut jenis"></canvas><span id="vizBarEmpty" class="viz-empty">Grafik muncul setelah data tersedia.</span></div></article>
+              </div>
+              <div id="vizLegend" class="viz-legend" aria-live="polite">Memuat ringkasan kategori...</div>
+              <p class="viz-note">Angka menunjukkan total item yang dilaporkan API pada setiap kategori. Grafik ini tidak menunjukkan pertumbuhan, perubahan tahun-ke-tahun, atau kinerja OPD.</p>
+            </section>
+          </div>
+          <div id="tentang" class="spa-view" data-view="tentang" aria-label="Tentang portal" hidden>
+            <header class="view-header">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> MENGENAL LAYANAN</div>
+              <h1 tabindex="-1">Tentang Portal</h1>
+              <p>Portal data publik untuk mempermudah penelusuran informasi statistik Kabupaten Blora.</p>
+            </header>
+          <section class="about-section flex" aria-labelledby="aboutHeading"><div class="about-icon"><i data-icon="shield-check"></i></div><div><h2 id="aboutHeading">Tentang Satu Data Blora</h2><p>Portal penelusuran publikasi, berita, tabel statis, tabel dinamis, dan infografis BPS Kabupaten Blora. Antarmuka ini merupakan redesign dari aplikasi SateBlora. Konten bersumber dari BPS dan mengikuti periode masing-masing rilis.</p><p class="attribution">Layanan ini menggunakan API Badan Pusat Statistik (BPS).</p></div></section>
+          <div class="about-details">
+            <article class="about-info-card"><span class="about-ico"><i data-icon="book"></i></span><h3>Informasi yang tersedia</h3><p>Publikasi, tabel statis dan dinamis, berita resmi statistik, berita, serta infografis resmi BPS Blora.</p></article>
+            <article class="about-info-card"><span class="about-ico"><i data-icon="shield-check"></i></span><h3>Transparansi data</h3><p>Data diperoleh melalui panggilan langsung ke Web API BPS. Ketersediaan konten mengikuti API sumber.</p></article>
+            <article class="about-info-card"><span class="about-ico"><i data-icon="headphones"></i></span><h3>Bantuan & sumber</h3><p>Kunjungi <a href="https://blorakab.bps.go.id/" target="_blank" rel="noopener noreferrer">BPS Kabupaten Blora</a> atau hubungi <a href="mailto:bps3316@bps.go.id">bps3316@bps.go.id</a>.</p></article>
+          </div>
+          </div>
+        </main>
+
+        <aside class="right-column" aria-label="Panel ringkasan statistik">
+          <section class="summary-panel" aria-labelledby="summaryHeading"><div class="aside-section-heading"><h2 id="summaryHeading">Ringkasan Data</h2><span>01 / 03</span></div><p class="aside-label">Total konten terindeks</p><div class="total-card"><span class="total-decoration" aria-hidden="true">✳</span><div class="total-number" id="sideTotal">—</div><div class="total-caption"><span class="dot-sage"></span> Dari jenis konten terpilih</div><div class="total-subline"><span id="sidePublications">— publikasi</span><span id="sidePress">— BRS</span></div></div></section>
+          <section class="trend-panel" aria-labelledby="trendHeading"><div class="aside-section-heading"><h2 id="trendHeading">Sebaran Konten</h2><span>02 / 03</span></div><p class="aside-label">Jumlah per jenis dari respons API</p><div class="line-chart"><canvas id="lineChart" role="img" aria-label="Jumlah konten menurut jenis"></canvas><span class="line-placeholder" id="linePlaceholder" aria-hidden="true"></span></div><div class="line-legend"><span><i class="legend-line"></i> Jumlah konten</span><span>BPS Blora</span></div></section>
+          <section class="producers-panel" aria-labelledby="producerHeading"><div class="aside-section-heading"><h2 id="producerHeading">Produsen Data</h2><span>03 / 03</span></div><p class="aside-label">Sumber yang dapat diverifikasi</p><div id="producerList" class="producer-list"><div class="producer-item"><span class="producer-avatar primary">BPS</span><div class="producer-info"><strong>BPS Kabupaten Blora</strong><small>Sumber utama API</small></div><span class="producer-value">●</span></div></div><p class="opd-note">Daftar OPD teraktif memerlukan sumber data OPD dan metrik aktivitas yang terverifikasi.</p><a href="https://blorakab.bps.go.id/" target="_blank" rel="noopener noreferrer" class="source-link">Kunjungi sumber data <i data-icon="arrow-up-right"></i></a></section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dipakai hanya ketika perangkat dalam orientasi portrait. Desktop dan landscape memakai navigasi lama. -->
+  <nav class="bottom-nav" aria-label="Navigasi utama perangkat portrait" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <a class="bottom-link active" href="#dashboard" data-nav="dashboard" aria-current="page" aria-label="Beranda"><span class="bottom-icon"><i data-icon="layout"></i></span><span>Beranda</span></a>
+      <a class="bottom-link" href="#katalog" data-nav="katalog" aria-label="Katalog dataset"><span class="bottom-icon"><i data-icon="layers"></i></span><span>Katalog</span></a>
+      <a class="bottom-link" href="#sektor" data-nav="sektor" aria-label="Sektor data"><span class="bottom-icon"><i data-icon="grid"></i></span><span>Sektor</span></a>
+      <a class="bottom-link" href="#rekap" data-nav="rekap" aria-label="Rekap konten statistik"><span class="bottom-icon"><i data-icon="chart"></i></span><span>Rekap</span></a>
+      <a class="bottom-link" href="#tentang" data-nav="tentang" aria-label="Tentang portal"><span class="bottom-icon"><i data-icon="info"></i></span><span>Tentang</span></a>
+    </div>
+  </nav>
+
+  <dialog id="indicatorDialog" class="dialog-card indicator-dialog" aria-labelledby="indicatorDialogHeading">
+    <div class="indicator-dialog-content">
+      <button type="button" id="indicatorClose" class="dialog-close indicator-close" aria-label="Tutup indikator"><i data-icon="x"></i></button>
+      <div id="indicatorDialogImage" class="indicator-dialog-image" aria-hidden="true"><i data-icon="activity"></i></div>
+      <span class="dialog-kicker">INDIKATOR STRATEGIS KABUPATEN BLORA</span>
+      <h2 id="indicatorDialogHeading"></h2>
+      <span id="indicatorDialogYear" class="indicator-dialog-year"></span>
+      <div id="indicatorDialogValue" class="indicator-dialog-value"></div>
+      <p id="indicatorDialogDescription" class="indicator-dialog-description"></p>
+      <div class="indicator-dialog-actions"><button id="indicatorDialogDone" type="button" class="btn-outline">Tutup</button></div>
+    </div>
+  </dialog>
+  <dialog id="csaDialog" class="dialog-card csa-modal" aria-labelledby="csaDetailTitle">
+    <div id="csaDetail" class="dynamic-table-panel csa-detail-modal" hidden>
+      <div class="csa-modal-top"><span class="dialog-kicker">DETAIL TABEL STATISTIK</span><button type="button" id="csaDialogClose" class="dialog-close" aria-label="Tutup detail tabel"><i data-icon="x"></i></button></div>
+      <h2 id="csaDetailTitle">Tabel BPS</h2><p id="csaDetailMeta">Memuat data...</p>
+      <div class="csa-period-picker" id="csaPeriodPicker" hidden><div class="csa-period-heading"><div><strong>Pilih tahun / periode</strong><span>Pilih beberapa periode untuk perbandingan</span></div><div class="csa-period-actions"><button type="button" id="csaPeriodAll">Semua</button><button type="button" id="csaPeriodLatest">3 terbaru</button></div></div><div id="csaPeriodOptions" class="csa-period-options" role="group" aria-label="Pilih periode tabel"></div><span id="csaPeriodCount" class="csa-period-count"></span></div>
+      <div id="csaDetailBody" class="csa-detail-body" aria-live="polite"></div>
+      <p id="csaDetailNote" class="dynamic-table-note"></p>
+      <div class="csa-modal-actions"><button type="button" id="csaCSV" class="dynamic-export" hidden>Unduh CSV</button><button type="button" id="csaDialogDone" class="btn-outline">Tutup</button></div>
+    </div>
+  </dialog>
+  <dialog id="detailDialog" class="dialog-card detail-dialog" aria-labelledby="detailDialogHeading"><div class="dialog-body"><div class="dialog-header"><div><span class="dialog-kicker" id="detailType">DETAIL KONTEN</span><h2 id="detailDialogHeading">Memuat...</h2></div><button class="dialog-close" type="button" id="closeDetailDialog" aria-label="Tutup detail"><i data-icon="x"></i></button></div><div id="detailContent" class="detail-content" aria-live="polite"></div><div class="dialog-actions"><button class="btn-outline" id="detailCloseButton" type="button">Tutup</button><a class="btn-primary" id="detailDownload" href="#" target="_blank" rel="noopener noreferrer" hidden>Unduh dari BPS <i data-icon="external"></i></a></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
