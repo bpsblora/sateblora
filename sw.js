@@ -1,9 +1,9 @@
 /* Offline shell only: never cache or intercept data from BPS Web API. */
-const CACHE = 'satudata-blora-shell-v13';
+const CACHE = 'satudata-blora-shell-v14';
 const SHELL_FILES = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/style.css', './assets/js/app.js', './assets/js/api.js', './assets/js/config.js',
-  './assets/js/csa-ui.js', './assets/js/strategic-indicators.js', './assets/js/periods.js', './assets/js/year-comparison.js', './assets/js/csa-data.js', './assets/js/icons.js', './assets/js/router.js', './assets/js/dynamic-data.js', './data/categories.json',
+  './assets/js/csa-ui.js', './assets/js/strategic-indicators.js', './assets/js/splash.js', './assets/js/periods.js', './assets/js/year-comparison.js', './assets/js/csa-data.js', './assets/js/icons.js', './assets/js/router.js', './assets/js/dynamic-data.js', './data/categories.json',
   './assets/img/pwa-192.png', './assets/img/pwa-512.png', './assets/img/favicon.ico', './assets/img/satay-logo.png'
 ];
 self.addEventListener('install', event => {

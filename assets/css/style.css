@@ -392,3 +392,59 @@
 @media(max-width:980px){.recap-overview{grid-template-columns:1fr}.recap-highlight{min-height:130px}}
 @media(max-width:600px){.recap-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recap-type-card{padding:13px}.recap-highlight{padding:20px}}
 @media(max-width:350px){.recap-type-grid{grid-template-columns:1fr}}
+
+
+/* v14 — Tentang: Sosial Media & Situs Web, links sourced from original Django app. */
+.about-links-section{max-width:1130px;margin-top:28px}
+.about-link-heading{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.about-link-heading-icon{flex:none;width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#F8E8DC;color:#A94C2E}
+.about-link-heading-icon i{width:22px;height:22px}
+.about-link-heading h2{font:800 18px/1.3 var(--display);letter-spacing:-.035em;color:var(--espresso);margin:0 0 4px}
+.about-link-heading p{font:400 11.5px/1.5 var(--sans);color:var(--taupe);margin:0}
+.about-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.about-link-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:83px;padding:14px;border:1px solid #ECE3DA;background:#FFFCF9;border-radius:15px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.about-link-card:hover{transform:translateY(-2px);border-color:#DEBAA4;background:#FFF6F0}
+.about-link-card:focus-visible{outline:3px solid #E09F3E;outline-offset:2px}
+.about-link-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#F5E7DC;color:#B45C3B}
+.about-link-grid-social .about-link-icon{background:#F1E8E0;color:#9D4D34}
+.about-link-icon i{width:23px;height:23px}
+.about-link-text{min-width:0;display:flex;flex-direction:column;gap:4px}
+.about-link-text strong{font:750 12px/1.4 var(--display);color:#38281E;overflow-wrap:anywhere}
+.about-link-text small{font:400 10px/1.4 var(--sans);color:#8A7A6D;overflow-wrap:anywhere}
+.about-link-arrow{width:15px;height:15px;flex:none;align-self:flex-start;margin-left:auto;color:#AA8C7B}
+.about-link-arrow i{display:block;width:15px;height:15px}
+@media(max-width:1150px){.about-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.about-links-section{margin-top:23px}.about-link-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.about-link-card{min-height:91px;gap:9px;padding:10px;align-items:flex-start;flex-direction:column}.about-link-icon{width:35px;height:35px;border-radius:10px}.about-link-icon i{width:19px;height:19px}.about-link-arrow{position:absolute;right:10px;top:12px}.about-link-card{position:relative}.about-link-text strong{font-size:11px}.about-link-text small{font-size:9px}.about-link-heading h2{font-size:17px}}
+@media(max-width:345px){.about-link-grid{grid-template-columns:1fr}.about-link-card{flex-direction:row;align-items:center;min-height:69px}}
+
+/* v14 — Two-phase local PWA splash; mimics old app fade sequence (~8 seconds). */
+.startup-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#211712;color:#FFF7ED;text-align:center;padding:26px 18px env(safe-area-inset-bottom);animation:splash-autohide .5s ease 8s both}
+.startup-splash.splash-dismissed{animation:splash-forcedhide .4s ease forwards}
+.splash-glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at center,rgba(200,90,50,.17),transparent 53%)}
+.splash-phase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:36px;pointer-events:none}
+.splash-phase-one{animation:splash-phase-one 4.6s ease both}
+.splash-phase-two{animation:splash-phase-two 8s ease both}
+.splash-logo-frame{width:clamp(124px,28vw,185px);height:clamp(124px,28vw,185px);display:grid;place-items:center;border:1px solid rgba(226,159,88,.28);background:rgba(255,255,255,.065);border-radius:34px;margin-bottom:14px}
+.splash-logo-frame img{width:82%;height:82%;object-fit:contain}
+.splash-wordmark{font:800 clamp(30px,6vw,55px)/1 var(--display);letter-spacing:-.075em;color:#F5D2AC}
+.splash-wordmark span{color:#E09F3E}
+.splash-subline,.splash-eyebrow{font:700 10px/1.5 var(--display);letter-spacing:.24em;color:#DFBDAA}
+.splash-logo-small{width:clamp(75px,18vw,110px);height:clamp(75px,18vw,110px);object-fit:contain;margin-bottom:18px}
+.splash-phase-two h2{font:800 clamp(28px,7vw,53px)/1.15 var(--display);letter-spacing:-.06em;margin:0}
+.splash-phase-two h2 em{font-style:normal;color:#E09F3E}
+.splash-phase-two p:last-child{font:450 12px/1.6 var(--sans);color:#D4B7A9;margin:8px 0 0}
+.splash-skip{position:absolute;bottom:max(28px,calc(env(safe-area-inset-bottom) + 22px));right:max(25px,calc(env(safe-area-inset-right) + 22px));z-index:3;padding:10px 16px;border:1px solid rgba(255,255,255,.23);border-radius:99px;background:rgba(255,255,255,.07);color:#F9DFCE;font:700 11px var(--sans);cursor:pointer;transition:background .2s}
+.splash-skip:hover{background:rgba(255,255,255,.16)}
+.splash-skip span{margin-left:8px}
+@keyframes splash-phase-one{0%{opacity:0;transform:scale(.95)}15%,62%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@keyframes splash-phase-two{0%,43%{opacity:0;transform:translateY(9px)}59%,88%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
+@keyframes splash-autohide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes splash-forcedhide{to{opacity:0;visibility:hidden;pointer-events:none}}
+.startup-splash.splash-reduced-motion{animation:none!important}
+.startup-splash.splash-reduced-motion .splash-phase{animation:none!important}
+.startup-splash.splash-reduced-motion .splash-phase-one{opacity:1}
+.startup-splash.splash-reduced-motion .splash-phase-two{opacity:0}
+@media(prefers-reduced-motion:reduce){.startup-splash,.startup-splash .splash-phase{animation-duration:0.01ms!important;transition:none!important}}
+
+/* HTML <strong> di keterangan Google Sheets tetap tebal, seperti web sebelumnya. */
+.strategic-card-desc strong,.indicator-dialog-description strong{font-weight:700;color:inherit}

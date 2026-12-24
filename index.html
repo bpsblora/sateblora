@@ -17,11 +17,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- CSS lokal: tidak menggunakan Tailwind Play CDN; cocok untuk hosting statis cPanel. -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261113-13" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261113-14" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
-  <script type="module" src="./assets/js/app.js?v=20261113-13"></script>
+  <script src="./assets/js/splash.js?v=20261113-14" defer></script>
+  <script type="module" src="./assets/js/app.js?v=20261113-14"></script>
 </head>
 <body>
+  <!-- Splash SateBlora: dua tahap fade seperti Django lama, dengan aset lokal dan tombol lewati. -->
+  <div id="startupSplash" class="startup-splash" role="status" aria-label="Memulai aplikasi Satu Data Blora">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-phase splash-phase-one" aria-hidden="true">
+      <div class="splash-logo-frame"><img src="./assets/img/satay-logo.png" alt="" width="146" height="146" /></div>
+      <span class="splash-wordmark">SATE<span>BLORA</span></span>
+      <span class="splash-subline">SATU DATANE BLORA</span>
+    </div>
+    <div class="splash-phase splash-phase-two" aria-hidden="true">
+      <img class="splash-logo-small" src="./assets/img/satay-logo.png" alt="" width="90" height="90" />
+      <p class="splash-eyebrow">SELAMAT DATANG DI</p>
+      <h2>Satu Data <em>Blora.</em></h2>
+      <p>Data statistik dalam satu genggaman.</p>
+    </div>
+    <button class="splash-skip" id="skipSplash" type="button">Lewati <span aria-hidden="true">→</span></button>
+  </div>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
   <div class="shell" id="appShell">
     <aside class="sidebar" aria-label="Navigasi utama" id="sidebar">
@@ -33,7 +50,7 @@
       <nav class="nav-items" aria-label="Halaman">
         <a class="nav-link active" href="#dashboard" data-nav="dashboard"><i data-icon="layout"></i><span>Dashboard</span></a>
         <a class="nav-link" href="#katalog" data-nav="katalog"><i data-icon="layers"></i><span>Katalog Dataset</span></a>
-        <a class="nav-link" href="#sektor" data-nav="sektor"><i data-icon="grid"></i><span>Sektor / OPD</span></a>
+        <a class="nav-link" href="#sektor" data-nav="sektor"><i data-icon="grid"></i><span>Sektor</span></a>
         <a class="nav-link" href="#rekap" data-nav="rekap"><i data-icon="chart"></i><span>Rekap Konten</span></a>
         <a class="nav-link" href="#tentang" data-nav="tentang"><i data-icon="info"></i><span>Tentang</span></a>
       </nav>
@@ -179,7 +196,7 @@
                 <article class="viz-card"><div class="viz-card-head"><h3>Perbandingan jumlah</h3><span>Bar chart</span></div><div class="viz-canvas"><canvas id="vizBarChart" role="img" aria-label="Diagram batang jumlah konten menurut jenis"></canvas><span id="vizBarEmpty" class="viz-empty">Grafik muncul setelah data tersedia.</span></div></article>
               </div>
               <div id="vizLegend" class="viz-legend" aria-live="polite">Memuat ringkasan kategori...</div>
-              <p class="viz-note">Angka menunjukkan total item yang dilaporkan API pada setiap kategori. Grafik ini tidak menunjukkan pertumbuhan, perubahan tahun-ke-tahun, atau kinerja OPD.</p>
+              <p class="viz-note">Angka menunjukkan total item yang dilaporkan API pada setiap kategori. Grafik ini tidak menunjukkan pertumbuhan, perubahan tahun-ke-tahun.</p>
             </section>
           </div>
           <div id="tentang" class="spa-view" data-view="tentang" aria-label="Tentang portal" hidden>
@@ -194,6 +211,94 @@
             <article class="about-info-card"><span class="about-ico"><i data-icon="shield-check"></i></span><h3>Transparansi data</h3><p>Data diperoleh melalui panggilan langsung ke Web API BPS. Ketersediaan konten mengikuti API sumber.</p></article>
             <article class="about-info-card"><span class="about-ico"><i data-icon="headphones"></i></span><h3>Bantuan & sumber</h3><p>Kunjungi <a href="https://blorakab.bps.go.id/" target="_blank" rel="noopener noreferrer">BPS Kabupaten Blora</a> atau hubungi <a href="mailto:bps3316@bps.go.id">bps3316@bps.go.id</a>.</p></article>
           </div>
+
+          <!-- Tautan Sosial Media & Situs Web dipindahkan dari aplikasi Django lama. -->
+          <section class="about-links-section" aria-labelledby="aboutSocialHeading">
+            <div class="about-link-heading">
+              <span class="about-link-heading-icon" aria-hidden="true"><i data-icon="users"></i></span>
+              <div><h2 id="aboutSocialHeading">Sosial Media</h2><p>Ikuti kanal resmi BPS Kabupaten Blora.</p></div>
+            </div>
+            <div class="about-link-grid about-link-grid-social">
+                <a class="about-link-card" href="https://www.instagram.com/bpskabblora/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="instagram"></i></span>
+                  <span class="about-link-text"><strong>Instagram</strong><small>@bpskabblora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://www.youtube.com/@bpskabblora" target="_blank" rel="noopener noreferrer" aria-label="Buka YouTube di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="youtube"></i></span>
+                  <span class="about-link-text"><strong>YouTube</strong><small>@bpskabblora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://www.facebook.com/bpskabblora/" target="_blank" rel="noopener noreferrer" aria-label="Buka Facebook di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="facebook"></i></span>
+                  <span class="about-link-text"><strong>Facebook</strong><small>BPS Kabupaten Blora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://www.tiktok.com/@bpskabblora/" target="_blank" rel="noopener noreferrer" aria-label="Buka TikTok di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="tiktok"></i></span>
+                  <span class="about-link-text"><strong>TikTok</strong><small>@bpskabblora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://x.com/bpskabblora" target="_blank" rel="noopener noreferrer" aria-label="Buka X di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="x-social"></i></span>
+                  <span class="about-link-text"><strong>X</strong><small>@bpskabblora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+            </div>
+          </section>
+          <section class="about-links-section" aria-labelledby="aboutWebsiteHeading">
+            <div class="about-link-heading">
+              <span class="about-link-heading-icon" aria-hidden="true"><i data-icon="globe"></i></span>
+              <div><h2 id="aboutWebsiteHeading">Situs Web</h2><p>Jelajahi situs dan layanan statistik yang tersedia.</p></div>
+            </div>
+            <div class="about-link-grid about-link-grid-web">
+                <a class="about-link-card" href="https://www.blorakab.bps.go.id" target="_blank" rel="noopener noreferrer" aria-label="Buka BPS Kabupaten Blora di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="building"></i></span>
+                  <span class="about-link-text"><strong>BPS Kabupaten Blora</strong><small>Portal resmi BPS Blora</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://www.jateng.bps.go.id" target="_blank" rel="noopener noreferrer" aria-label="Buka BPS Provinsi Jawa Tengah di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="building"></i></span>
+                  <span class="about-link-text"><strong>BPS Provinsi Jawa Tengah</strong><small>Portal statistik provinsi</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://www.bps.go.id" target="_blank" rel="noopener noreferrer" aria-label="Buka BPS RI di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="globe"></i></span>
+                  <span class="about-link-text"><strong>BPS RI</strong><small>Portal statistik Indonesia</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://play.google.com/store/apps/details?id=id.go.bps.allstats&hl=id" target="_blank" rel="noopener noreferrer" aria-label="Buka Allstat BPS di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="activity"></i></span>
+                  <span class="about-link-text"><strong>Allstat BPS</strong><small>Aplikasi resmi BPS</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://sensus.bps.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Buka Website Sensus di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="users"></i></span>
+                  <span class="about-link-text"><strong>Website Sensus</strong><small>Informasi sensus</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://klasifikasi.web.bps.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Buka KBLI KBKI di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="grid"></i></span>
+                  <span class="about-link-text"><strong>KBLI KBKI</strong><small>Klasifikasi kegiatan dan komoditas</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://indah.bps.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Buka INDAH di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="layers"></i></span>
+                  <span class="about-link-text"><strong>INDAH</strong><small>Indonesia Data Hub</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://s.bps.go.id/jatikuat" target="_blank" rel="noopener noreferrer" aria-label="Buka Jatikuat di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="chart"></i></span>
+                  <span class="about-link-text"><strong>Jatikuat</strong><small>Layanan BPS Jawa Tengah</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+                <a class="about-link-card" href="https://satudata.blorakab.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Buka Satu Data Blora di tab baru">
+                  <span class="about-link-icon" aria-hidden="true"><i data-icon="shield-check"></i></span>
+                  <span class="about-link-text"><strong>Satu Data Blora</strong><small>Portal data daerah</small></span>
+                  <span class="about-link-arrow" aria-hidden="true"><i data-icon="arrow-up-right"></i></span>
+                </a>
+            </div>
+          </section>
           </div>
         </main>
 

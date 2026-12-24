@@ -29,7 +29,13 @@ const paths={
   leaf:'<path d="M20 3C9 3 4 9 4 15a6 6 0 0 0 6 6c6 0 10-8 10-18ZM4 21c3-6 7-9 12-12"/>',
   coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 16 2 16 0V6M4 12c0 3 16 3 16 0"/>',
   building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M9 21v-5h6v5"/>',
-  sprout:'<path d="M12 21V12M12 13C7 13 4 10 4 5c5 0 8 3 8 8ZM12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"/>'
+  sprout:'<path d="M12 21V12M12 13C7 13 4 10 4 5c5 0 8 3 8 8ZM12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"/>',
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.3" r=".7" fill="currentColor" stroke="none"/>',
+  youtube:'<rect x="2" y="5" width="20" height="14" rx="5"/><path d="m10 9 5 3-5 3Z"/>',
+  facebook:'<path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l.5-4H14V7h3V3Z"/>',
+  tiktok:'<path d="M14 3v11.5a5.5 5.5 0 1 1-5.5-5.5c.5 0 1 .1 1.5.2M14 4c.9 3 3 4.6 6 4.7"/>',
+  'x-social':'<path d="m3 3 18 18M20 3l-8 9M3 21l8-9"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18"/>',
 };
 export function svgIcon(name){return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${paths[name]||paths.info}</svg>`;}
 export function renderIcons(root=document){root.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML=svgIcon(node.dataset.icon);});}

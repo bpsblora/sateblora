@@ -15,6 +15,10 @@ let strategicRows=[],strategicLoading=false;
 function safeCover(value){return safeCoverUrl(value);}
 function fmt(value){return Number.isFinite(Number(value))?nf.format(Number(value)):'—';}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// Pertahankan format <strong> dari keterangan Google Sheets tanpa mengizinkan HTML lain.
+function formatKeterangan(value){
+  return escapeHtml(value).replace(/&lt;strong&gt;([\s\S]*?)&lt;\/strong&gt;/gi,'<strong>$1</strong>');
+}
 function status(text,type='pending'){
   const item=el('dataStatus');item.className=`data-status ${type==='pending'?'':type}`;
   item.innerHTML='<span class="status-pulse"></span>';
@@ -139,7 +143,7 @@ function renderStrategicIndicators(){
     const title=document.createElement('strong');title.className='strategic-card-title';title.textContent=item.indikator;
     const number=document.createElement('span');number.className='strategic-card-number';number.textContent=item.nilai||'—';
     const unit=document.createElement('span');unit.className='strategic-card-unit';unit.textContent=item.satuan||'';
-    const descr=document.createElement('span');descr.className='strategic-card-desc';descr.textContent=item.keterangan||'Klik untuk melihat detail indikator.';
+    const descr=document.createElement('span');descr.className='strategic-card-desc';descr.innerHTML=formatKeterangan(item.keterangan||'Klik untuk melihat detail indikator.');
     card.append(row,title,number,unit,descr);grid.append(card);
   }
 }
@@ -148,7 +152,7 @@ function openIndicator(item){
   el('indicatorDialogHeading').textContent=item.indikator;
   el('indicatorDialogYear').textContent=item.tahun?`Tahun ${item.tahun}`:'Periode tidak disebutkan';
   el('indicatorDialogValue').textContent=[item.nilai||'—',item.satuan||''].filter(Boolean).join(' ');
-  el('indicatorDialogDescription').textContent=item.keterangan||'Tidak ada keterangan tambahan.';
+  el('indicatorDialogDescription').innerHTML=formatKeterangan(item.keterangan||'Tidak ada keterangan tambahan.');
   const pic=el('indicatorDialogImage');pic.replaceChildren();
   const image=iconUrl(item.icon);
   if(image){const img=document.createElement('img');img.src=image;img.alt='';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{pic.innerHTML='<i data-icon="activity"></i>';renderIcons(pic);},{once:true});pic.append(img);}
